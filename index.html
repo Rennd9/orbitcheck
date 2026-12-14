@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitCheck — Stellar Account &amp; Asset Checker + Payment Links</title>
+<meta name="description" content="Check any Stellar account or asset before you pay, and generate SEP-7 payment links with QR codes. Read-only, testnet by default, never asks for a secret key.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/logo.png">
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="OrbitCheck logo" class="logo">
+  <div>
+    <h1>OrbitCheck</h1>
+    <p class="tagline">Check a Stellar account or asset before you pay — then share a payment link + QR.</p>
+  </div>
+  <span class="badge" id="networkBadge">TESTNET</span>
+</header>
+
+<p class="warn">Read-only demo on Stellar <strong>testnet</strong> (fake XLM, no real money).
+OrbitCheck never asks for your secret key / seed phrase. Anyone who does is scamming you.</p>
+
+<main>
+  <section class="card">
+    <h2>1 · Account checker</h2>
+    <p>Paste a Stellar public address (<code>G…</code>). We read it live from Horizon testnet:
+       balances, trustlines, signers, memo requirement, recent payments, and a transparent risk score.</p>
+    <div class="row">
+      <input id="accountInput" type="text" spellcheck="false" autocomplete="off"
+             placeholder="G… (56 characters)" aria-label="Stellar account address">
+      <button id="accountBtn">Check account</button>
+    </div>
+    <button class="linklike" id="sampleAccountBtn">Try a sample testnet account</button>
+    <div id="accountResult" class="result" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Asset / token checker</h2>
+    <p>Same asset code, many issuers — only one is the real one. Check holders and issuer flags
+       before you trust a token. Leave issuer empty to list issuers using that code.</p>
+    <div class="row">
+      <input id="assetCodeInput" type="text" spellcheck="false" autocomplete="off"
+             placeholder="Asset code, e.g. USDC" aria-label="Asset code">
+      <input id="assetIssuerInput" type="text" spellcheck="false" autocomplete="off"
+             placeholder="Issuer G… (optional)" aria-label="Asset issuer address">
+      <button id="assetBtn">Check asset</button>
+    </div>
+    <div id="assetResult" class="result" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Payment link + QR generator</h2>
+    <p>Build a <strong>SEP-7</strong> <code>web+stellar:pay</code> link anyone can open in a Stellar wallet.
+       The QR is generated locally in your browser — nothing is sent anywhere.</p>
+    <div class="grid">
+      <label>Destination address *
+        <input id="payDest" type="text" spellcheck="false" autocomplete="off" placeholder="G…">
+      </label>
+      <label>Amount (optional)
+        <input id="payAmount" type="text" inputmode="decimal" placeholder="e.g. 25.5">
+      </label>
+      <label>Asset code (XLM = native)
+        <input id="payAssetCode" type="text" spellcheck="false" placeholder="XLM">
+      </label>
+      <label>Asset issuer (for non-XLM)
+        <input id="payAssetIssuer" type="text" spellcheck="false" autocomplete="off" placeholder="G…">
+      </label>
+      <label>Memo (optional, max 28 bytes)
+        <input id="payMemo" type="text" placeholder="e.g. invoice-42">
+      </label>
+    </div>
+    <div class="row">
+      <button id="payBtn">Generate link + QR</button>
+      <button id="copyBtn" class="secondary" disabled>Copy link</button>
+    </div>
+    <div id="payResult" class="result" aria-live="polite"></div>
+    <div id="qrBox"></div>
+  </section>
+
+  <section class="card">
+    <h2>Network status (live)</h2>
+    <div id="networkResult" class="result">Loading Horizon testnet status…</div>
+  </section>
+</main>
+
+<footer>
+  <p>Data: Stellar Horizon testnet public API (<code>horizon-testnet.stellar.org</code>).
+     Testnet XLM has no value. Built for Stellar Hacks: Full Orbit.
+     Risk scores are educational heuristics, not financial advice.</p>
+</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/qrcode_UTF8.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
